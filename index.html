@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BEAST GUEST GEN V7</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --text: #ffffff;
+      --text-muted: #aaaaaa;
+      --border: #333333;
+      --yellow: #ffeb3b;
+      --yellow-glow: rgba(255, 235, 59, 0.45);
+      --yellow-dark: #ffca28;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    }
+
+    header {
+      padding: 1rem 1.5rem;
+      background: #111111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222;
+    }
+
+    h1 { font-size: clamp(1.5rem, 5vw, 1.8rem); font-weight: 700; }
+
+    .logout-pill {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.9rem;
+    }
+
+    .logout-pill:hover {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: 0 0 20px var(--yellow-glow);
+    }
+
+    .content { padding: 1.8rem 1.5rem; }
+
+    .login-box {
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.5rem;
+    }
+
+    .hint {
+      color: var(--text-muted);
+      margin: 1.5rem 0 2rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      background: #111;
+      border: 2px solid #333;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 4px var(--yellow-glow);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 1rem;
+      background: #000;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: 0 0 25px var(--yellow-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      background: #222;
+      color: #555;
+      border-color: #444;
+      cursor: not-allowed;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1.8rem 0 0.8rem;
+      color: #eee;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chip {
+      padding: 0.8rem 1.3rem;
+      background: #111;
+      border: 2px solid #444;
+      border-radius: 50px;
+      color: #ddd;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.95rem;
+    }
+
+    .chip:hover {
+      border-color: var(--yellow);
+      background: #1a1a00;
+    }
+
+    .chip.active {
+      background: var(--yellow);
+      border-color: var(--yellow-dark);
+      color: #000;
+      box-shadow: 0 0 18px var(--yellow-glow);
+    }
+
+    #result {
+      margin-top: 2rem;
+      display: none;
+    }
+
+    .account-card {
+      background: #111;
+      padding: 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border: 1px solid #333;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      font-family: monospace;
+      line-height: 1.6;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .success { color: #ffeb3b; }
+    .error   { color: #ff5252; }
+
+    .action-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.8rem;
+    }
+
+    .action-btn {
+      padding: 0.8rem 1.6rem;
+      background: #000;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+
+    .action-btn:hover {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: 0 0 20px var(--yellow-glow);
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--yellow);
+      font-size: 1.1rem;
+      margin: 2rem 0;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      .content { padding: 1.5rem 1rem; }
+      .chip-grid { gap: 0.6rem; }
+      .chip { padding: 0.7rem 1.1rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Login -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <h1>BEAST GUEST GEN V7</h1>
+      <div class="hint">
+        Username: BEAST1<br>
+        Password: BEAST1
+      </div>
+
+      <input type="text" id="username" placeholder="Username" autocomplete="off" />
+      <input type="password" id="password" placeholder="Password" autocomplete="off" />
+      <button class="btn-primary" onclick="login()">Login</button>
+
+      <div id="loginError" style="color:#ff5252; margin-top:1.5rem; min-height:1.6em; font-weight:500;"></div>
+    </div>
+  </div>
+
+  <!-- User Panel -->
+  <div id="userPanel" style="display:none;">
+    <header>
+      <h1>BEAST GUEST GEN V7 — User</h1>
+      <button class="logout-pill" onclick="logout()">Logout</button>
+    </header>
+
+    <div class="content">
+      <label class="form-label">Your Name</label>
+      <input type="text" id="userName" value="BEAST" maxlength="12" />
+
+      <div class="section-title">Number of Accounts</div>
+      <div class="chip-grid" id="userCountChips"></div>
+
+      <div class="section-title">Region</div>
+      <div class="chip-grid" id="userRegionChips"></div>
+
+      <button class="btn-primary" id="userGenerateBtn" onclick="generate('user')">Generate Accounts</button>
+
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" style="display:none;">
+    <header>
+      <h1>BEAST GUEST GEN V7 — Admin</h1>
+      <button class="logout-pill" onclick="logout()">Logout</button>
+    </header>
+
+    <div class="content">
+      <label class="form-label">Your Name</label>
+      <input type="text" id="adminName" value="BEAST" maxlength="12" />
+
+      <label class="form-label">Count</label>
+      <input type="number" id="adminCount" value="1" min="1" max="10000" />
+
+      <div class="section-title">Region</div>
+      <div class="chip-grid" id="adminRegionChips"></div>
+
+      <button class="btn-primary" id="adminGenerateBtn" onclick="generate('admin')">Generate Accounts</button>
+
+      <div id="result"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let role = null;
+  let userCount = 1;
+  let currentRegion = 'IND';
+
+  // Fill user count chips (1–15)
+  const userCountChips = document.getElementById('userCountChips');
+  for (let i = 1; i <= 15; i++) {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.textContent = i;
+    chip.onclick = () => {
+      userCount = i;
+      userCountChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    };
+    if (i === 1) chip.classList.add('active');
+    userCountChips.appendChild(chip);
+  }
+
+  // User regions chips
+  ['IND','PK','BD','VN'].forEach(r => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.textContent = r;
+    chip.onclick = () => {
+      currentRegion = r;
+      document.getElementById('userRegionChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    };
+    if (r === 'IND') chip.classList.add('active');
+    document.getElementById('userRegionChips').appendChild(chip);
+  });
+
+  // Admin regions chips
+  ['IND','PK','BD','VN','ID','TH','ME','TW','EU','CIS','NA','SAC','BR'].forEach(r => {
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.textContent = r;
+    chip.onclick = () => {
+      currentRegion = r;
+      document.getElementById('adminRegionChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    };
+    if (r === 'IND') chip.classList.add('active');
+    document.getElementById('adminRegionChips').appendChild(chip);
+  });
+
+  function login() {
+    const u = document.getElementById('username').value.trim().toUpperCase();
+    const p = document.getElementById('password').value.trim().toUpperCase();
+    const err = document.getElementById('loginError');
+
+    err.textContent = '';
+
+    if (u === 'BEAST1' && p === 'BEAST1') {
+      role = 'user';
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('userPanel').style.display = 'block';
+    } else if (u === 'BEASTNOWADMIN' && p === 'BEASTNOWADMIN') {
+      role = 'admin';
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+    } else {
+      err.textContent = 'Invalid username or password';
+    }
+  }
+
+  function logout() {
+    role = null;
+    document.getElementById('userPanel').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'block';
+    document.getElementById('result').innerHTML = '';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+  }
+
+  async function generate(type) {
+    const nameEl = type === 'user' ? 'userName' : 'adminName';
+    const btn = document.getElementById(type + 'GenerateBtn');
+    const name = document.getElementById(nameEl).value.trim();
+    const count = type === 'user' ? userCount : parseInt(document.getElementById('adminCount').value) || 1;
+    const region = currentRegion;
+
+    const result = document.getElementById('result');
+    result.style.display = 'block';
+
+    if (!name) {
+      result.innerHTML = '<p class="status error">Please enter your name</p>';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Generating...';
+    result.innerHTML = '<p class="loading">Connecting to Beast API...</p>';
+
+    try {
+      const url = `/api/gen?name=${encodeURIComponent(name)}&count=${count}&region=${region}`;
+
+      const res = await fetch(url);
+
+      if (!res.ok) {
+        throw new Error(`API returned status ${res.status}`);
+      }
+
+      const data = await res.json();
+
+      let html = '';
+      if (data.success && data.accounts?.length > 0) {
+        html = `<p class="status success">Success — ${data.total_created} accounts generated</p>`;
+        data.accounts.forEach(acc => {
+          html += `
+<div class="account-card">
+  <strong>Name / UID:</strong> ${acc.name} (${acc.uid})<br>
+  <strong>Password:</strong> ${acc.password}<br>
+  <strong>Region:</strong> ${acc.region}
+</div>`;
+        });
+      } else {
+        html = `<p class="status error">Generation failed — ${JSON.stringify(data)}</p>`;
+      }
+
+      result.innerHTML = html + `
+<div class="action-row">
+  <button class="action-btn" onclick="copyAll()">Copy All</button>
+  <button class="action-btn" onclick="downloadTxt()">Download TXT</button>
+</div>`;
+    } catch (e) {
+      result.innerHTML = `<p class="status error">Failed — ${e.message}<br>Check console (F12) for details</p>`;
+      console.error("Generation error:", e);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Generate Accounts';
+    }
+  }
+
+  function copyAll() {
+    const text = Array.from(document.querySelectorAll('.account-card'))
+      .map(c => c.textContent.trim())
+      .join('\n\n');
+    navigator.clipboard.writeText(text).then(() => alert('All accounts copied to clipboard'));
+  }
+
+  function downloadTxt() {
+    const text = Array.from(document.querySelectorAll('.account-card'))
+      .map(c => c.textContent.trim().replace(/\n/g, ' | '))
+      .join('\n');
+    const blob = new Blob([text], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'beast_guest_accounts.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

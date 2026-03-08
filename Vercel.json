@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://beast-guest-gen-v7.vercel.app/gen/$1"
+    }
+  ]
+}
